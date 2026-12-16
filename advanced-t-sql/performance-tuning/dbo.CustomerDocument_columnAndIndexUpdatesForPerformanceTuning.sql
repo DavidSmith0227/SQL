@@ -21,19 +21,24 @@ Notes:
     - All four columns are PERSISTED computed columns (stored on disk).
     - Values longer than 300 characters are intentionally truncated.
     - The underlying JSON stored in [documentMetadataJSON] is not modified.
-    - Any indexes or schema-bound objects dependent on these columns must be
-      removed before this script and recreated afterward.
+    - The script drops and recreates its own three indexes, so it can be rerun.
+      Any other index or schema-bound object on these columns must be removed
+      first and recreated afterward.
 
 ******************************************************************************/
 
 GO
+    /* Indexes must be dropped before the columns they depend on. */
+    DROP INDEX IF EXISTS [IX_entityDocument_entityId] ON [dbo].[entityDocument];
+    DROP INDEX IF EXISTS [IX_entityDocument_entityName] ON [dbo].[entityDocument];
+    DROP INDEX IF EXISTS [IX_entityDocument_processDate] ON [dbo].[entityDocument];
+
+    /* IF EXISTS applies to one column at a time, so it is repeated. */
     ALTER TABLE [dbo].[entityDocument]
-        DROP COLUMN IF EXISTS
-            [documentName],
-            [entityName],
-			[processDate],
-			[categoryId]
-			;
+        DROP COLUMN IF EXISTS [documentName],
+             COLUMN IF EXISTS [entityName],
+             COLUMN IF EXISTS [processDate],
+             COLUMN IF EXISTS [categoryId];
 
     ALTER TABLE [dbo].[entityDocument]
         ADD
@@ -100,9 +105,6 @@ GO
 
 /* Create separate nonclustered indexes for targeted lookups. */
 /* ================================================================= */
-	DROP INDEX IF EXISTS [IX_entityDocument_entityId] ON [dbo].[entityDocument]
-	GO
-
 	CREATE NONCLUSTERED INDEX [IX_entityDocument_entityId] ON [dbo].[entityDocument]
 	(
 	 [entityId] ASC
@@ -112,18 +114,12 @@ GO
 
 
 /* ================================================================= */
-	DROP INDEX IF EXISTS [IX_entityDocument_entityName] ON [dbo].[entityDocument]
-	GO
-
 	CREATE NONCLUSTERED INDEX [IX_entityDocument_entityName]
 	ON [dbo].[entityDocument] ([entityName] ASC);
 
 	GO
 
 /* ================================================================= */
-	DROP INDEX IF EXISTS [IX_entityDocument_processDate] ON [dbo].[entityDocument]
-	GO
-
 	CREATE NONCLUSTERED INDEX [IX_entityDocument_processDate]
 	ON [dbo].[entityDocument] ([processDate])
 		INCLUDE([categoryId])

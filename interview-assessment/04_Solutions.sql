@@ -11,18 +11,17 @@
 
 /* #3 */
 SELECT
-	Student.firstName, 
-	Student.lastName, 
-	SUM(CAST(Attendance.isPresent AS INT)) as attendanceRate 
-FROM 
-	Student, 
-	Attendance
-WHERE 
-	Student.studentId = Attendance.studentId
-	AND Attendance.classId = 'ACTNG01'
-GROUP BY Attendance.studentId		
-ORDER BY attendanceRate DESC		
-	
+	Student.firstName,
+	Student.lastName,
+	AVG(CAST(Attendance.isPresent AS DECIMAL(5,2))) AS attendanceRate
+FROM dbo.Student
+	INNER JOIN dbo.Attendance
+		ON Attendance.studentId = Student.studentId
+WHERE
+	Attendance.classId = 'ACTNG01'
+GROUP BY Student.studentId, Student.firstName, Student.lastName
+ORDER BY attendanceRate DESC
+
 
 /* #4 */
 SELECT 
@@ -37,7 +36,7 @@ FROM dbo.Attendance
 		ON Class.classId = Attendance.classId
 WHERE 
 	Attendance.classId = 'ACTNG01' 
-GROUP BY Attendance.classDate, Attendance.studentId, Student.firstName, Student.lastName, Attendance.arrivalTime
+GROUP BY Attendance.classDate, Attendance.studentId, Student.firstName, Student.lastName, Attendance.arrivalTime, Class.class_begin_time
 HAVING MAX(Attendance.arrivalTime) = (
     SELECT MAX(arrivalTime)
     FROM Attendance AS A
