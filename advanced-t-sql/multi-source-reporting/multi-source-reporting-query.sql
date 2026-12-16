@@ -11,7 +11,7 @@ SET NOEXEC OFF;
 /*
 Purpose:
 	Combine outbound communication records with physical-delivery exceptions,
-	address-correction results, and email-validation results.
+	address-correction results, and failed (invalid) email-validation results.
 
 Concepts Demonstrated:
 	- Variable declarations

@@ -9,12 +9,11 @@ The projects range from foundational SQL assessment exercises to examples based 
 ## Featured Projects
 
 ### 🚀 Performance Tuning
-[`advanced-TSQL/performance-tuning`](./advanced-TSQL/performance-tuning/)
+[`advanced-t-sql/performance-tuning`](./advanced-t-sql/performance-tuning/)
 
 A SQL Server performance-tuning case study focused on improving access to frequently queried JSON attributes.
 
 **Demonstrates:**
-- Execution-plan analysis
 - JSON_VALUE
 - Computed columns
 - Datatype conversion
@@ -24,7 +23,7 @@ A SQL Server performance-tuning case study focused on improving access to freque
 ---
 
 ### 🔗 Multi-Source Reporting
-[`advanced-TSQL/multi-source-reporting`](./advanced-TSQL/multi-source-reporting/)
+[`advanced-t-sql/multi-source-reporting`](./advanced-t-sql/multi-source-reporting/)
 
 A complex reporting query that combines communication, delivery, address-correction, and validation data from multiple sources.
 
@@ -42,7 +41,7 @@ A complex reporting query that combines communication, delivery, address-correct
 ---
 
 ### 🕒 Temporal Configuration Schema
-[`advanced-TSQL/temporal-configuration-table`](./advanced-TSQL/temporal-configuration-table/)
+[`advanced-t-sql/temporal-configuration-table`](./advanced-t-sql/temporal-configuration-table/)
 
 A configuration schema deployment with a corresponding rollback script.
 
@@ -60,7 +59,7 @@ A configuration schema deployment with a corresponding rollback script.
 ---
 
 ### 🔄 Configuration Sync Procedure
-[`advanced-TSQL/configuration-sync-procedure`](./advanced-TSQL/configuration-sync-procedure/)
+[`advanced-t-sql/configuration-sync-procedure`](./advanced-t-sql/configuration-sync-procedure/)
 
 A stored procedure that identifies missing configuration records and synchronizes them from a reference data source.
 
@@ -104,7 +103,7 @@ Reusable SQL Server/SSMS snippets for common development patterns, including:
 
 ```text
 SQL/
-├── advanced-TSQL/
+├── advanced-t-sql/
 │   ├── configuration-sync-procedure/
 │   ├── multi-source-reporting/
 │   ├── performance-tuning/
