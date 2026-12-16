@@ -4,8 +4,8 @@ GO
 
 /*
 Purpose:
-	Identify active segments that do not yet have a corresponding
-	configuration record and add the missing records.
+	Identify segments in program types 1 and 2 that do not yet have a
+	corresponding configuration record and add the missing records.
 
 Portfolio Note:
 	This procedure is based on a real-world synchronization scenario.

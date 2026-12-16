@@ -2,7 +2,7 @@
 |	Scenario: This is an initial SQL DB setup for a new college
 |	Please note which interpreter you are using
 |	
-|	_____Assesment_Questions_____
+|	_____Assessment_Questions_____
 |	1. Name the field that should be the Primary Key be on DBO.Student
 |	2. Name any Foreign Key on any other table.
 |	3. Write a query to show the order of students by their Overall Attendance Rate for Acting Classes.

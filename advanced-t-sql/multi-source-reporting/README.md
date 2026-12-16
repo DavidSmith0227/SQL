@@ -28,7 +28,7 @@ Correlated OUTER APPLY operations then locate the most relevant:
 
 - Physical-delivery exception
 - Address-correction result
-- Email-validation result
+- Failed (invalid) email-validation result; the email columns are empty when there is none
 
 Each lookup uses TOP (1) with deterministic ordering to prevent multiple supplemental records from multiplying rows in the final result.
 

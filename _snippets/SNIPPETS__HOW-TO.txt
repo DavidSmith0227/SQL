@@ -51,7 +51,7 @@
 	|	* tip: hold control, then press letters K then X
 	|	
 	|	> Tab
-	|	* (tab on the folder you want, 1_snippets should be the first on the list due to name sorting.)
+	|	* (tab on the folder you want, _snippets should be near the top of the list due to name sorting.)
 	|	
 	|	* select the snippet you want
 	|	

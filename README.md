@@ -14,7 +14,6 @@ The projects range from foundational SQL assessment exercises to examples based 
 A SQL Server performance-tuning case study focused on improving access to frequently queried JSON attributes.
 
 **Demonstrates:**
-- Execution-plan analysis
 - JSON_VALUE
 - Computed columns
 - Datatype conversion

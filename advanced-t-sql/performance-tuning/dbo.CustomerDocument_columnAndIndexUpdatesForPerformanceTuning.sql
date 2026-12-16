@@ -13,12 +13,12 @@ SET XACT_ABORT ON;
 
 /******************************************************************************
 Object:      [dbo].[entityDocument]
-Description: Recreate the [documentName] and [entityName] computed columns as
-             VARCHAR(300) instead of VARCHAR(MAX).
-			 enabling categoryId as a column.
-			 add nonclustered indexes to improve performance.
+Description: Recreate the [documentName], [entityName], [processDate] and [categoryId]
+             computed columns, with the two names as VARCHAR(300) instead of VARCHAR(MAX).
+			 Add [categoryId] as a column.
+			 Add nonclustered indexes on [entityId], [entityName] and [processDate].
 Notes:
-    - Columns remain intentionally non-persisted computed columns
+    - All four columns are PERSISTED computed columns (stored on disk).
     - Values longer than 300 characters are intentionally truncated.
     - The underlying JSON stored in [documentMetadataJSON] is not modified.
     - Any indexes or schema-bound objects dependent on these columns must be
