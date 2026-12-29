@@ -36,7 +36,7 @@ The script:
 3. Removes current tables.
 4. Removes temporal history tables.
 5. Drops dependent objects in dependency-safe order.
-6. Removes the configuration schema.
+6. Removes the configuration schema, unless other objects are still in it.
 
 ## Why Temporal Tables?
 

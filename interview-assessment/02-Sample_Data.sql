@@ -1,5 +1,5 @@
 
-INSERT INTO DBO.Student
+INSERT INTO DBO.Student (studentId, firstName, lastName)
 VALUES
 	(0001, 'Matt', 'Murdock'),
 	(0002, 'Bruce', 'Banner'),

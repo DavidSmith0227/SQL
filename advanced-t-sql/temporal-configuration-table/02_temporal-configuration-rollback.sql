@@ -54,7 +54,9 @@ BEGIN TRY
 	DROP TABLE IF EXISTS Configuration.ResourceType;
 	DROP TABLE IF EXISTS Configuration.AccountSegment;
 
+	/* Keep the schema if something else was added to it. */
 	IF SCHEMA_ID(N'Configuration') IS NOT NULL
+		AND NOT EXISTS (SELECT 1 FROM sys.objects WHERE schema_id = SCHEMA_ID(N'Configuration'))
 		EXEC sys.sp_executesql N'DROP SCHEMA Configuration;';
 
 	COMMIT TRANSACTION;

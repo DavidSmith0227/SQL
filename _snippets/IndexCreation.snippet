@@ -19,10 +19,11 @@
 			</SnippetTypes>
 		</Header>
 		<Snippet>
-			<Code Language="SQL"><![CDATA[IF EXISTS (SELECT name FROM sys.indexes
-            WHERE name = N'NCIX_indexName')
-	BEGIN		
-		DROP INDEX NCIX_indexName ON Purchasing.ProductVendor
+			<Code Language="SQL"><![CDATA[IF EXISTS (SELECT 1 FROM sys.indexes
+            WHERE name = N'NCIX_indexName_onColumns'
+              AND object_id = OBJECT_ID(N'schema.table'))
+	BEGIN
+		DROP INDEX NCIX_indexName_onColumns ON schema.table
 	END
 GO
 CREATE NONCLUSTERED INDEX NCIX_indexName_onColumns
